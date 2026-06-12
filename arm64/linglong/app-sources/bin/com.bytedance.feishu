@@ -1,0 +1,4 @@
+#!/bin/bash
+export LD_LIBRARY_PATH=/opt/apps/com.bytedance.feishu/files/com.bytedance.feishu:/opt/apps/com.bytedance.feishu/files/com.bytedance.feishu/lib:${LD_LIBRARY_PATH}
+export GNOME_DISABLE_CRASH_DIALOG=SET_BY_GOOGLE_CHROME
+exec "/opt/apps/com.bytedance.feishu/files/com.bytedance.feishu/feishu" "$@"

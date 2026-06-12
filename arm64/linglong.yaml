@@ -1,0 +1,64 @@
+version: "1"
+
+package:
+  id: com.bytedance.feishu
+  name: 飞书
+  version: 7.66.10.0
+  kind: app
+  description: |
+    飞书是一款由抖音出品的知名办公软件,这是飞书Linux官方版本
+
+base: org.deepin.base/25.2.2
+runtime: null
+##Add GTK3 & GTK4 Fcitx5-Frontend
+command:
+  - "/opt/apps/com.bytedance.feishu/files/bin/com.bytedance.feishu"
+
+sources:
+    - kind: file
+      url: https://lf3-ug-sign.feishucdn.com/ee-appcenter/289abaac/Feishu-linux_x64-7.66.10.deb?lk3s=fb957577&x-expires=1781249326&x-signature=DRuxFRtmpRZzowiDBXZ3fIBreUk%3D
+      digest: ebc58a7d3e1d6e540e403779d67f749f20333b1ae4044491d29a9b8dbc2b3aca
+
+build: |
+    ##环境设置
+    set -x
+    SOURCES="linglong/app-sources"
+    export PATH=$PATH:/usr/libexec/linglong/builder/helper
+    BINNAME=${LINGLONG_APPID}
+    cd ${SOURCES}
+
+    # 清理多余目录
+    rm -rf deb ${LINGLONG_APPID}
+    rm -rf ./share/doc
+    rm -rf ./share/man
+    
+    # 将deb挪过来并进行解压
+    mv ../sources/* target.deb
+    dpkg-deb -R target.deb deb
+
+    # 进入应用本体目录将应用本体拷贝出来
+    mv ./deb/opt/bytedance/feishu ./${LINGLONG_APPID}
+    # 再拷贝高版本的文档信息
+    mv ./deb/usr/share/doc ./share/
+    mv ./deb/usr/share/man ./share/
+
+    # 删除多余的deb目录与安装包
+    rm -rf deb target.deb
+
+    # 写入启动脚本
+    echo "#!/bin/bash" > bin/${BINNAME}
+
+    # 更新飞书特供LD_LIBRARY_PATH库路径
+    echo "export LD_LIBRARY_PATH=${PREFIX}/${LINGLONG_APPID}:${PREFIX}/${LINGLONG_APPID}/lib:\${LD_LIBRARY_PATH}" >> bin/${BINNAME}
+    # 停用自带crash对话框
+    echo "export GNOME_DISABLE_CRASH_DIALOG=SET_BY_GOOGLE_CHROME" >> bin/${BINNAME}
+
+    # 启动飞书
+    echo "exec \"${PREFIX}/${LINGLONG_APPID}/feishu\" \"\$@\"" >> bin/${BINNAME}
+    chmod +x bin/${BINNAME}
+
+    # 进行安装
+    cp -a bin $PREFIX
+    cp -a ${LINGLONG_APPID} $PREFIX
+    cp -a share $PREFIX
+    # cp -a libs $PREFIX/lib
