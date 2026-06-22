@@ -3,7 +3,7 @@ version: "1"
 package:
   id: com.bytedance.feishu
   name: 飞书
-  version: 7.66.10.0
+  version: 7.66.11.0
   kind: app
   description: |
     飞书是一款由抖音出品的知名办公软件,这是飞书Linux官方版本
@@ -16,8 +16,8 @@ command:
 
 sources:
     - kind: file
-      url: https://lf6-ug-sign.feishucdn.com/ee-appcenter/382a3d72/Feishu-linux_arm64-7.66.10.deb?lk3s=fb957577&x-expires=1781251540&x-signature=%2FEIsKqI%2BVkEtCSrDoQ1ff7Ipml4%3D
-      digest: 05e87475827de81bb02704cc3c5eb51fa47dbbdf49720e29cc4175ac53a3f560
+      url: https://lf26-ug-sign.feishucdn.com/ee-appcenter/36c6e858/Feishu-linux_arm64-7.66.11.deb?lk3s=fb957577&x-expires=1782127575&x-signature=XQoDMq8vrd6Uz95y8lvuAjda3Bo%3D
+      digest: da73070ae272d9d622a24c11ddd1409084de0601fc2bda6827d82424da78d9a4
 
 build: |
     ##环境设置
